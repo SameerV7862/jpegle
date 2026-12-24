@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jpegle: guess what the internet searches</title>
+  <meta name="description" content="A daily picture game. Guess the most searched terms associated with the image.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2322c55e'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='40' text-anchor='middle' fill='white'%3Ej%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="left">
+      <button class="icon" id="btn-help" aria-label="How to play" title="How to play">?</button>
+    </div>
+    <h1 class="logo" aria-label="jpegle">
+      <span>j</span><span>p</span><span>e</span><span>g</span><span class="le">l</span><span class="le">e</span>
+    </h1>
+    <div class="right">
+      <button class="icon" id="btn-practice" aria-label="Practice with a random picture" title="Practice (random picture)">🎲</button>
+      <button class="icon" id="btn-stats" aria-label="Statistics" title="Statistics">📊</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="meta">
+      <span id="puzzle-label" class="label"></span>
+      <span id="strikes" class="strikes" aria-label="Strikes"></span>
+      <span id="score" class="score"></span>
+    </div>
+
+    <figure class="photo">
+      <img id="photo" alt="Mystery picture">
+      <figcaption id="credit" class="credit"></figcaption>
+    </figure>
+
+    <form id="guess-form" class="search" autocomplete="off">
+      <span class="mag" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span id="subject" class="subject" title="The picture's subject"></span>
+      <input id="guess" placeholder="what do people search?" maxlength="40" aria-label="Your guess" enterkeyhint="send">
+      <button type="submit" class="go">Guess</button>
+    </form>
+
+    <div class="actions">
+      <button id="btn-hint" class="link" type="button">💡 Reveal subject</button>
+      <button id="btn-giveup" class="link" type="button">Give up</button>
+    </div>
+
+    <ol id="board" class="board" aria-label="Most searched terms"></ol>
+    <p id="misses" class="misses"></p>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="foot">
+    Rankings come from Google Autocomplete suggestions combined across the US, UK, Canada, Australia, New Zealand and Ireland
+    (captured <span id="data-date"></span>). Photos from Wikimedia Commons.
+  </footer>
+
+  <dialog id="dlg">
+    <button class="close" id="dlg-close" aria-label="Close">✕</button>
+    <div id="dlg-body"></div>
+  </dialog>
+
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
